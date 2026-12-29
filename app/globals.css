@@ -1,26 +1,32 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "./theme.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* The bar gains a faint shadow once the page is scrolled */
+@supports (animation-timeline: scroll()) {
+  .navbar {
+    animation: navbar-shadow linear both;
+    animation-timeline: scroll();
+    animation-range: 0 48px;
+  }
+
+  @keyframes navbar-shadow {
+    from {
+      box-shadow: 0 2px 12px transparent;
+    }
+    to {
+      box-shadow: 0 2px 12px var(--shadow-color);
+    }
+  }
 }

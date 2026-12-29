@@ -1,0 +1,71 @@
+/*
+ * Design tokens: every color, shadow and font size in the app lives here.
+ * Change a value here and it updates everywhere.
+ * Usage: bg-primary, text-muted, border-border, shadow-card, text-heading ...
+ *
+ * Colors are written light-dark(light mode, dark mode). They are kept soft on
+ * purpose: low saturation, and text is never pure black or white.
+ */
+
+:root {
+  color-scheme: light;
+
+  --background: light-dark(#e8ece6, #1c211f);
+  --surface: light-dark(#f3f5f1, #262c29); /* cards, panels */
+  --paper: light-dark(#fbfcfa, #171b19); /* sheets on top of colored blocks */
+  --highlight: light-dark(#d5dfd4, #35413b); /* card header, in-progress label */
+  --foreground: light-dark(#2f3a34, #d3dad5);
+  --muted: light-dark(#56635b, #a3aea7); /* secondary text */
+  --primary: light-dark(#4a6a58, #9db8a7); /* buttons, progress */
+  --feature: #4a6a58; /* one strong block per page, same in both modes */
+  --on-feature: #f3f5f1;
+  --border: color-mix(in srgb, var(--foreground) 16%, var(--surface));
+  --primary-hover: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+  --on-primary: light-dark(var(--surface), var(--background)); /* text on primary */
+  --danger: light-dark(#9c3f3a, #e0a19b);
+  --shadow-color: light-dark(rgb(40 45 50 / 0.08), rgb(0 0 0 / 0.25));
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------- Tailwind classes ---------- */
+@theme inline {
+  /* Colors: bg-*, text-*, border-* */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-highlight: var(--highlight);
+  --color-feature: var(--feature);
+  --color-on-feature: var(--on-feature);
+  --color-danger: var(--danger);
+
+  /* Shadows: shadow-* */
+  --shadow-subtle: 0 1px 2px var(--shadow-color); /* inputs, buttons */
+  --shadow-card: 0 2px 8px var(--shadow-color); /* cards */
+  --shadow-popup: 0 12px 32px var(--shadow-color); /* menus, modals */
+
+  /* Font sizes: text-* */
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1rem;
+  --text-label: 0.875rem; /* 14px */
+  --text-label--line-height: 1.25rem;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.5rem;
+  --text-subheading: 1.25rem; /* 20px */
+  --text-subheading--line-height: 1.75rem;
+  --text-heading: 1.875rem; /* 30px */
+  --text-heading--line-height: 2.25rem;
+  --text-display: 3rem; /* 48px */
+  --text-display--line-height: 1.1;
+  --text-hero: clamp(2.75rem, 8.2vw, 6rem); /* 44px to 96px, home headline */
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.035em;
+}
