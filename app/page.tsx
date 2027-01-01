@@ -1,5 +1,5 @@
+import CreateLink from "./create-link";
 import Steps from "./steps";
-import UploadButton from "./upload-button";
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
           <p className="max-w-sm text-subheading text-pretty text-muted">
             Upload your syllabus PDF and get every topic in it, point by point.
           </p>
-          <UploadButton />
+          <CreateLink />
         </div>
         <Steps />
       </main>

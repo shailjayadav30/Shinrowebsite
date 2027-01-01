@@ -1,3 +1,4 @@
+import Account from "./account";
 import ModeToggle from "./mode-toggle";
 
 export default function ProfileMenu() {
@@ -27,6 +28,7 @@ export default function ProfileMenu() {
         popover="auto"
         className="inset-auto m-0 mt-2 min-w-40 rounded-xl border border-border bg-surface p-1 text-foreground shadow-popup [position-area:bottom_span-left]"
       >
+        <Account />
         <ModeToggle />
       </div>
     </>

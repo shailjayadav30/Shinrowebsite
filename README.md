@@ -34,3 +34,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Back end
+
+Log in, sign up and PDF upload use the Shinro back end. Requests to `/api/*` are forwarded to it, by default at `http://localhost:4000`, or at `https://stracker-two.vercel.app` when the site is built on Vercel. Set `BACKEND_URL` before building to use another address.
+
+The back end must list this site's address in its `ALLOWED_ORIGINS`, for example `https://shinro.vercel.app` (no slash at the end).

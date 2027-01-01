@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./logo";
-import NavUpload from "./nav-upload";
+import NavLinks from "./nav-links";
 import ProfileMenu from "./profile-menu";
 
 export default function Navbar() {
@@ -15,13 +15,7 @@ export default function Navbar() {
           <Logo />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-4 sm:gap-5">
-          <Link
-            href="/roadmaps"
-            className="rounded-sm text-label font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          >
-            My roadmaps
-          </Link>
-          <NavUpload />
+          <NavLinks />
           <ProfileMenu />
         </nav>
       </div>

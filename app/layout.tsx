@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-mode="light"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
-    >
+    >                                                                             
       <head>
         {/* Restores the saved light/dark mode before the first paint */}
         <script
