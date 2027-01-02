@@ -20,7 +20,8 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: "Shinro",
-  description: "Turn your syllabus PDF into a roadmap of every topic.",
+  description:
+    "Upload your syllabus PDF and get a roadmap of every unit and topic in it, to tick off as you study.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
